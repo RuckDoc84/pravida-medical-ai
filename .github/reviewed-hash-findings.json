@@ -1,0 +1,39 @@
+{
+  "benchmarks/medmcqa/audit_medmcqa_17a.py": [
+    "4f5e45ce801ac8c30014ec4134afa00cf3175508",
+    "5b4390c5c0373b2a740dd73efca7916b9b95cfef",
+    "c35ef49cb0d28ca4dbde7900a415b0701b7ba47d",
+    "f105187d76aa0b0719cf5b581959bfade6766c5f"
+  ],
+  "benchmarks/medmcqa/run_medmcqa_17a.py": [
+    "4f5e45ce801ac8c30014ec4134afa00cf3175508",
+    "5b4390c5c0373b2a740dd73efca7916b9b95cfef",
+    "c35ef49cb0d28ca4dbde7900a415b0701b7ba47d",
+    "f105187d76aa0b0719cf5b581959bfade6766c5f"
+  ],
+  "gateway_tokenizer.py": [
+    "19d1545173e79cac4ee36b90363f26d14e8272e2",
+    "5e6b59ee270eecee0d23a432b7e923bc3c386535",
+    "afb6af0809ca4dd33cc75d53c630f0ef9e3e3006",
+    "de10aa19dd8f4b22917790bcdc69bfc6746dc95c",
+    "e8992800a326811a3a801cd261ea2b9c97edafdf"
+  ],
+  "inference/pravida_medical_server_v03.py": [
+    "2e04e558d8c8a92985eb134443b3be9621ad2d0c",
+    "d2610c804482d3d431d33f7b6676aee8ab5089a1",
+    "d55337bb1abc6f256df0e225f39362161306f1c2"
+  ],
+  "results/medmcqa-17a-aggregate.json": [
+    "c35ef49cb0d28ca4dbde7900a415b0701b7ba47d"
+  ],
+  "tests/test_tokenizer.py": [
+    "18daf9d8a8ac66bc0cfe526ae5f8bf877665f79d"
+  ],
+  "verify_local_artifacts.py": [
+    "2aac33b4ed1b5c3346176833400c4a27bca729a5",
+    "52754a6f96a0324a4f677930323ebe18256dfeea",
+    "566c824fd786751c77a5e61ca147b6784187d846",
+    "8556e626109b354b5a072347bea4b9b0d54b5755",
+    "ddbbb15418b37636e0766d3751d006d22fce2a5c"
+  ]
+}

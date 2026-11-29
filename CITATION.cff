@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: Cite the exact version and evaluation protocol used.
+title: Pravida Medical AI
+version: 0.2.0-rc.1
+type: software
+authors:
+  - name: Pravida Health
