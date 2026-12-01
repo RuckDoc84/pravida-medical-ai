@@ -1,0 +1,139 @@
+{
+  "benchmark": "pubmedqa",
+  "cohort_file": "benchmarks/pubmedqa/exp18B_pubmedqa_cohorts.json",
+  "cohorts": {
+    "dev": {
+      "allocation": {
+        "maybe": 2,
+        "no": 7,
+        "yes": 11
+      },
+      "ids_sha256": "98e00c68c837570053fffcf0fb6eb38288ad9aab6042971297371980e956eb8f",
+      "n": 20,
+      "seed": "pravida-exp18B-pubmedqa-dev-v1",
+      "split": "cv_pool"
+    },
+    "test": {
+      "allocation": {
+        "maybe": 22,
+        "no": 68,
+        "yes": 110
+      },
+      "ids_sha256": "8e16d3df0fbaa784317107dee71d659f1f71ee94c93c960a30a0701a34a3776a",
+      "n": 200,
+      "seed": "pravida-exp18B-pubmedqa-test-v1",
+      "split": "test"
+    }
+  },
+  "data": {
+    "pubmedqa_pqal.cv_pool.answers.jsonl": {
+      "rows": 500,
+      "sha256": "785ad3fa39d440d98fb81f51df0d5145d1e9814fa190dc22be9bdedd3e34689f"
+    },
+    "pubmedqa_pqal.cv_pool.items.jsonl": {
+      "rows": 500,
+      "sha256": "0c4c97d006f58fb4df9d838aa19ad95e352a35e4fa9e73b5a1f2f73a49e3a3ae"
+    },
+    "pubmedqa_pqal.test.answers.jsonl": {
+      "rows": 500,
+      "sha256": "526c686c1baea7ca2dfa738176ba6c4a410af7acb9cc48f12ebae0fcf446fa4c"
+    },
+    "pubmedqa_pqal.test.items.jsonl": {
+      "rows": 500,
+      "sha256": "00ea9662555264200b899f6caade79189d085939a4c8172e846fd963ed507e4e"
+    }
+  },
+  "decoding": {
+    "seed": 42,
+    "temperature": 0.0,
+    "top_p": 1.0
+  },
+  "execution_path": "benchmark_gateway_v02.py on 127.0.0.1:8081 (bearer file), profiles selected by alias",
+  "open_owner_decisions": [
+    "P1 cap 32 (17A arm A used 8); P4 cap 4096 (17A arm D used 2048; gateway default max 4096)",
+    "official option order here vs randomized order in 17A (docs/limitations.md:7)",
+    "truncated outputs scored incorrect here (ITT); 17A counted a parsed answer correct regardless (normal_stop_correct was its sensitivity variant)",
+    "gateway credential allocation must cover requests: 200 x 6 profiles = 1200 per benchmark plus dev pilot"
+  ],
+  "option_order": "official source order (principal comparison); randomized order = separate experiment",
+  "parser": {
+    "sha256": "8c22b8a6ead47a356203a8e0e744930b449ca49a035f90e3d47d4a08364ce55b",
+    "version": "1.0.0"
+  },
+  "profiles": {
+    "file": "profiles_v2.json",
+    "names": [
+      "P1_native_nonthinking",
+      "P2_controlled_reasoning_256",
+      "P3_controlled_reasoning_1024",
+      "P4_native_thinking",
+      "C2_native_thinking_matched_289",
+      "C3_native_thinking_matched_1057"
+    ],
+    "sha256": "2ab2cafdd374282a88d90caf89e34114b0b6d380d00638491d2014214172500e"
+  },
+  "protocol_id": "EXP18B-PUBMEDQA-PROTOCOL",
+  "protocol_sha256": "0427fca4a421512308edc0c7c3a64681427b46ebccd14738d21973d93230efcd",
+  "protocol_version": "1.0.0-draft",
+  "resolved_from_repo": {
+    "cap_counts_reasoning": "yes: max_tokens bounds all generated tokens; gateway requires cap >= budget+33",
+    "controller": "alias -> reasoning_budget; v0.3 logits processor forces </think> at budget (inference/reasoning_budget.py:43-63)",
+    "thinking_switch": "gateway alias -> chat_template_kwargs.enable_thinking (benchmark_gateway_v02.py:24-29,207-218)"
+  },
+  "stats_plan": {
+    "bootstrap_seed": 20261129,
+    "ci_single": "Wilson 95% (z=1.959963984540054) and percentile bootstrap 95% (B=10000, seeded)",
+    "comparison_family": [
+      [
+        "P2_controlled_reasoning_256",
+        "P1_native_nonthinking"
+      ],
+      [
+        "P3_controlled_reasoning_1024",
+        "P1_native_nonthinking"
+      ],
+      [
+        "P4_native_thinking",
+        "P1_native_nonthinking"
+      ],
+      [
+        "P2_controlled_reasoning_256",
+        "C2_native_thinking_matched_289"
+      ],
+      [
+        "P3_controlled_reasoning_1024",
+        "C3_native_thinking_matched_1057"
+      ]
+    ],
+    "malformed_policy": "status in {empty,no_match,ambiguous} -> incorrect in primary; counted in parseability",
+    "missing_data_policy": "only non-retryable per-item rejections (gateway 502) are recorded 'missing' = incorrect in primary; complete-case accuracy reported as sensitivity",
+    "multiplicity": "Holm-Bonferroni within each benchmark over the prespecified comparison family (alpha=0.05)",
+    "paired_tests": "exact two-sided McNemar on discordant pairs; paired bootstrap 95% CI of accuracy difference (B=10000, seeded)",
+    "primary_metric": "accuracy over ALL cohort items (intention-to-treat: missing, truncated, unparseable = incorrect)",
+    "primary_parser": "conservative",
+    "pubmedqa_extra": [
+      "macro_f1",
+      "balanced_accuracy",
+      "confusion_matrix",
+      "per_class_sensitivity"
+    ],
+    "retry_policy": "retry only TransportError (connection/timeout, gateway 429 rate limit), max 2 retries, backoff 5s then 30s; if still failing, STOP the run without recording the item (resume later). Gateway busy/quota/auth/503/504 stop immediately. Never retry a completed HTTP 200 reply",
+    "sensitivity_parsers": [
+      "strict",
+      "exploratory"
+    ],
+    "truncation_policy": "finish_reason=='length' -> scored incorrect in primary analysis regardless of content; parsed value retained for sensitivity analysis"
+  },
+  "status": "DRAFT - freeze only after (1) dev-pilot prompt/scoring validation on the Mac Studio through the v0.2 gateway, (2) owner decisions listed in open_owner_decisions, (3) owner sign-off",
+  "template": {
+    "file": "pubmedqa_ynm_v1.json",
+    "sha256": "2001c3f9f29675428caa2439e6d79262c365ecd98e00567a0928e7895e74909a",
+    "shots": 0,
+    "version": "1.0.0"
+  },
+  "variant": "pubmedqa_pqal",
+  "verification_required": [
+    "seed=42/temperature=0 determinism on the gateway: repeat 5 dev items twice and compare content hashes",
+    "dev pilot: format compliance, truncation and 502 content-rejection rates per profile"
+  ]
+}

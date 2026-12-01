@@ -1,0 +1,9 @@
+{
+  "kind": "pravida_gateway_v02",
+  "base_url": "http://127.0.0.1:8081",
+  "bearer_file": "/Users/<you>/.pravida-eval/gateway.bearer",
+  "gateway_max_completion": 4096,
+  "timeout_s": 960,
+  "min_interval_s": 0.35,
+  "_note": "gateway_max_completion must equal the gateway's --max-completion (default 4096). timeout_s exceeds the gateway's 900 s upstream deadline. The bearer file must be chmod 600 and is never copied into manifests or logs."
+}

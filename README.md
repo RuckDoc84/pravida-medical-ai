@@ -2,6 +2,8 @@
 
 Local research software, not a medical device or a clinical decision service. This gateway does not validate the model's answers. Do not submit PHI, patient records, secrets, or other sensitive data.
 
+Evaluation framework for MedQA/PubMedQA (staging draft): [docs/evaluation-framework.md](docs/evaluation-framework.md).
+
 ## Run locally
 
 Requirements: Python 3.12 on macOS or a supported POSIX mock-test runner, a private directory on the internal home filesystem, and a separately running, compatible LingSante engine at `127.0.0.1:8080`. Use only a trusted converted checkpoint with the exact tokenizer assets verified at startup. Never expose the upstream port or run this listener as a shared service.

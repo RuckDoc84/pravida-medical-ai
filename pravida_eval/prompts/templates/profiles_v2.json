@@ -1,0 +1,34 @@
+{
+  "profiles_version": "2.0.0",
+  "source": "Aliases, sampling and cap rules from benchmark_gateway_v02.py:24-29,188-206 (develop@50a5430). Caps are TOTAL completion tokens (reasoning + answer): the v0.3 controller counts every generated token after the prompt (inference/reasoning_budget.py:43,65) and forces </think> at the budget; mlx_lm max_tokens bounds all generated tokens.",
+  "changes_from_v1": "seed 0->42 (gateway-enforced); P2/P3 caps 288/1056 -> 289/1057 (gateway requires budget+33; matches 17A); P4 8192 -> 4096 (gateway default --max-completion; 17A used 2048 - OWNER DECISION); matched controls follow P2/P3 caps.",
+  "profiles": {
+    "P1_native_nonthinking": {
+      "gateway_alias": "lingsante-native", "instruction": "answer_only", "thinking": "off",
+      "reasoning_controller": null, "max_completion_tokens": 32,
+      "note": "17A used cap 8; 17A limitations.md:18 reports formatting/cap materially affected this arm. 32 proposed - OWNER DECISION."
+    },
+    "P2_controlled_reasoning_256": {
+      "gateway_alias": "lingsante-r256", "instruction": "reasoning", "thinking": "controlled",
+      "reasoning_controller": {"reasoning_budget_tokens": 256, "post_closure_tokens": 33, "mechanism": "v0.3 logits-processor forced </think> via gateway alias"},
+      "max_completion_tokens": 289
+    },
+    "P3_controlled_reasoning_1024": {
+      "gateway_alias": "lingsante-r1024", "instruction": "reasoning", "thinking": "controlled",
+      "reasoning_controller": {"reasoning_budget_tokens": 1024, "post_closure_tokens": 33, "mechanism": "v0.3 logits-processor forced </think> via gateway alias"},
+      "max_completion_tokens": 1057
+    },
+    "P4_native_thinking": {
+      "gateway_alias": "lingsante-thinking", "instruction": "answer_only", "thinking": "on",
+      "reasoning_controller": null, "max_completion_tokens": 4096
+    },
+    "C2_native_thinking_matched_289": {
+      "gateway_alias": "lingsante-thinking", "instruction": "answer_only", "thinking": "on",
+      "reasoning_controller": null, "max_completion_tokens": 289, "control_for": "P2_controlled_reasoning_256"
+    },
+    "C3_native_thinking_matched_1057": {
+      "gateway_alias": "lingsante-thinking", "instruction": "answer_only", "thinking": "on",
+      "reasoning_controller": null, "max_completion_tokens": 1057, "control_for": "P3_controlled_reasoning_1024"
+    }
+  }
+}

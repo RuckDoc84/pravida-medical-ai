@@ -1,0 +1,13 @@
+{
+  "template_id": "medqa_mcq",
+  "version": "1.0.0",
+  "benchmark": "medqa",
+  "zero_shot": true,
+  "system": null,
+  "user": "The following is a multiple-choice question from a United States medical licensing examination. Select the single best answer.\n\nQuestion: {{question}}\n\nOptions:\n{{options_block}}\n\n{{instruction}}",
+  "option_line": "{{letter}}. {{text}}",
+  "instructions": {
+    "answer_only": "Respond with only your final answer on a single line, in exactly this format: ANSWER: X (where X is one of A, B, C, D).",
+    "reasoning": "Reason through the question concisely, then end your response with a final line in exactly this format: ANSWER: X (where X is one of A, B, C, D)."
+  }
+}

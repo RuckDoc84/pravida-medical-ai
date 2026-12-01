@@ -1,0 +1,19 @@
+{
+  "model_id": "lingsante-3.1-flash-mlx-mxfp4-bf16",
+  "entry_version": 1,
+  "upstream_id": "inclusionAI/LingSante-3.1-flash-MXFP4",
+  "revision": "56229393c30374608ce101f14fa2483b51c2229c",
+  "parameter_count": "about 563.95B logical (docs/model-card.DRAFT.md; not independently counted)",
+  "active_parameter_count": "about 25B (upstream estimate; not independently measured)",
+  "quantization": "native MLX MXFP4 routed experts; applicable FP8 tensors converted to BF16; not uniform 4-bit (docs/model-card.DRAFT.md:7)",
+  "artifact_hashes": {
+    "freeze_manifest_sha256": "<sha256 of the frozen engine manifest - see verify_local_artifacts.py>",
+    "chat_template_sha256": "e09aa078bed51073b54103ff6476f47f3b68783e593aaf6e36a61bf0d1f5b90a",
+    "note": "full-model reads (audit_lingsante_mlx.py, full re-hash) must be scheduled away from benchmarking (docs/reproducibility.md, Conversion section)"
+  },
+  "license": "MIT per upstream model card; rights review pending (docs/license-and-upload.md)",
+  "hardware_platform": "Apple M5 Ultra Mac Studio, 512 GB unified memory",
+  "inference_backend": "pravida_medical_server v0.3 (MLX 0.32.4, MLX-LM 0.32.3.dev21+g1bf8da05a) behind benchmark_gateway_v02.py",
+  "server_launch_flags": "<owner to supply: gateway flags incl. --max-completion>",
+  "known_limitations": ["gateway returns no reasoning text or reasoning-token count", "controller compliance not observable through the gateway"]
+}
