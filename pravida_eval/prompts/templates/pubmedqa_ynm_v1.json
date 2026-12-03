@@ -1,0 +1,13 @@
+{
+  "template_id": "pubmedqa_ynm",
+  "version": "1.0.0",
+  "benchmark": "pubmedqa",
+  "zero_shot": true,
+  "system": null,
+  "user": "The following are sections of a biomedical research abstract (the abstract's conclusion is not provided). Answer the research question with yes, no, or maybe based on the abstract.\n\nAbstract:\n{{context_block}}\n\nQuestion: {{question}}\n\n{{instruction}}",
+  "context_line": "{{label}}: {{text}}",
+  "instructions": {
+    "answer_only": "Respond with only your final answer on a single line, in exactly this format: ANSWER: X (where X is one of yes, no, maybe).",
+    "reasoning": "Reason through the question concisely, then end your response with a final line in exactly this format: ANSWER: X (where X is one of yes, no, maybe)."
+  }
+}

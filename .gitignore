@@ -22,3 +22,10 @@ __pycache__/
 /ENGINEERING_LOG.md
 /release_manifest.json
 /state/
+# evaluation framework (local-only material)
+.venv-eval-acquire/
+benchmarks/mac_studio/config.env
+*.bearer
+/raw/
+/runs/
+/benchmark_store/

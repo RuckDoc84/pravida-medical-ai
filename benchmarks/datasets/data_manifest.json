@@ -1,0 +1,515 @@
+{
+  "checks": {
+    "medqa": {
+      "US_qbank_rows": 14369,
+      "alignment_4opt_vs_5opt": {
+        "dev": {
+          "rows": 1272,
+          "same_answer_text_by_line": 1272,
+          "same_question_by_line": 1272
+        },
+        "test": {
+          "rows": 1273,
+          "same_answer_text_by_line": 1273,
+          "same_question_by_line": 1273
+        },
+        "train": {
+          "rows": 10178,
+          "same_answer_text_by_line": 10178,
+          "same_question_by_line": 10178
+        }
+      },
+      "bigbio_source_configs_equal_original_in_order": {
+        "med_qa_en_4options_source.test": true,
+        "med_qa_en_4options_source.train": true,
+        "med_qa_en_4options_source.validation": true,
+        "med_qa_en_source.test": true,
+        "med_qa_en_source.train": true,
+        "med_qa_en_source.validation": true
+      },
+      "gbaker_byte_identical_to_original": {
+        "test": true,
+        "train": true
+      },
+      "medqa_us_4opt": {
+        "cross_split_exact_question_overlap": {
+          "dev_test": 0,
+          "train_dev": 0,
+          "train_test": 0
+        },
+        "dev": {
+          "answer_text_mismatch": 0,
+          "duplicate_question_texts_within_split": 0,
+          "label_distribution": {
+            "A": 330,
+            "B": 316,
+            "C": 352,
+            "D": 274
+          },
+          "match": true,
+          "meta_info_distribution": {
+            "step1": 701,
+            "step2&3": 571
+          },
+          "option_counts": [
+            4
+          ],
+          "options_with_trailing_whitespace_or_quote": 65,
+          "published": 1272,
+          "questions_referring_to_absent_summary": 2,
+          "rows": 1272
+        },
+        "test": {
+          "answer_text_mismatch": 0,
+          "duplicate_question_texts_within_split": 0,
+          "label_distribution": {
+            "A": 353,
+            "B": 309,
+            "C": 346,
+            "D": 265
+          },
+          "match": true,
+          "meta_info_distribution": {
+            "step1": 679,
+            "step2&3": 594
+          },
+          "option_counts": [
+            4
+          ],
+          "options_with_trailing_whitespace_or_quote": 56,
+          "published": 1273,
+          "questions_referring_to_absent_summary": 3,
+          "rows": 1273
+        },
+        "train": {
+          "answer_text_mismatch": 0,
+          "duplicate_question_texts_within_split": 2,
+          "label_distribution": {
+            "A": 2584,
+            "B": 2654,
+            "C": 2557,
+            "D": 2383
+          },
+          "match": true,
+          "meta_info_distribution": {
+            "step1": 5629,
+            "step2&3": 4549
+          },
+          "option_counts": [
+            4
+          ],
+          "options_with_trailing_whitespace_or_quote": 533,
+          "published": 10178,
+          "questions_referring_to_absent_summary": 15,
+          "rows": 10178
+        }
+      },
+      "medqa_us_5opt": {
+        "cross_split_exact_question_overlap": {
+          "dev_test": 0,
+          "train_dev": 0,
+          "train_test": 0
+        },
+        "dev": {
+          "answer_text_mismatch": 0,
+          "duplicate_question_texts_within_split": 0,
+          "label_distribution": {
+            "A": 256,
+            "B": 279,
+            "C": 245,
+            "D": 278,
+            "E": 214
+          },
+          "match": true,
+          "meta_info_distribution": {
+            "step1": 701,
+            "step2&3": 571
+          },
+          "option_counts": [
+            5
+          ],
+          "options_with_trailing_whitespace_or_quote": 82,
+          "published": 1272,
+          "questions_referring_to_absent_summary": 2,
+          "rows": 1272
+        },
+        "test": {
+          "answer_text_mismatch": 0,
+          "duplicate_question_texts_within_split": 0,
+          "label_distribution": {
+            "A": 273,
+            "B": 277,
+            "C": 252,
+            "D": 269,
+            "E": 202
+          },
+          "match": true,
+          "meta_info_distribution": {
+            "step1": 679,
+            "step2&3": 594
+          },
+          "option_counts": [
+            5
+          ],
+          "options_with_trailing_whitespace_or_quote": 74,
+          "published": 1273,
+          "questions_referring_to_absent_summary": 3,
+          "rows": 1273
+        },
+        "train": {
+          "answer_text_mismatch": 0,
+          "duplicate_question_texts_within_split": 2,
+          "label_distribution": {
+            "A": 2031,
+            "B": 2184,
+            "C": 2086,
+            "D": 2036,
+            "E": 1841
+          },
+          "match": true,
+          "meta_info_distribution": {
+            "step1": 5629,
+            "step2&3": 4549
+          },
+          "option_counts": [
+            5
+          ],
+          "options_with_trailing_whitespace_or_quote": 686,
+          "published": 10178,
+          "questions_referring_to_absent_summary": 15,
+          "rows": 10178
+        }
+      }
+    },
+    "pubmedqa": {
+      "cv_pool_label_distribution": {
+        "maybe": 55,
+        "no": 169,
+        "yes": 276
+      },
+      "cv_pool_rows": 500,
+      "duplicate_pmids": 0,
+      "duplicate_question_texts": 0,
+      "hf_pqa_artificial": {
+        "label_distribution": {
+          "no": 15125,
+          "yes": 196144
+        },
+        "overlap_with_official_test": 0,
+        "overlap_with_pqal": 0,
+        "rows": 211269
+      },
+      "hf_pqa_labeled": {
+        "content_diffs_vs_github": 0,
+        "rows": 1000,
+        "same_pmid_set_as_github": true,
+        "split_note": "HF exposes PQA-L as a single 'train' split of 1000; the official 500 test IDs must be applied from test_ground_truth.json"
+      },
+      "hf_pqa_unlabeled": {
+        "overlap_with_official_test": 0,
+        "overlap_with_pqal": 0,
+        "rows": 61249
+      },
+      "official_test_id_source": "data/test_ground_truth.json in pubmedqa/pubmedqa (keys = PMIDs); corresponds to the 500-item test half produced by preprocess/split_dataset.py (random.seed(0)); NOT re-generated here",
+      "official_test_ids_subset_of_pqal": true,
+      "official_test_label_distribution": {
+        "maybe": 55,
+        "no": 169,
+        "yes": 276
+      },
+      "official_test_label_mismatch_vs_pqal": 0,
+      "official_test_pmids_sorted_sha256": "f052431fd3c28671e5fdeb226e3aa940bcb79bc8a683b7c473fba0760a635ef8",
+      "official_test_published": 500,
+      "official_test_rows": 500,
+      "pqal_label_distribution": {
+        "maybe": 110,
+        "no": 338,
+        "yes": 552
+      },
+      "pqal_published": 1000,
+      "pqal_rows": 1000
+    }
+  },
+  "generated_utc": "2026-11-30T23:58:50+00:00",
+  "generator": {
+    "converter_sha256": "ee3a5ae99fd778120f301a36f51bb366a683a33515b1f87961b73ffe5cb2f985",
+    "converter_version": "1.0.0",
+    "python": "3.13.5",
+    "script": "benchmarks/datasets/acquire_and_verify.py",
+    "script_sha256": "7bb49e2eff655540d6b2e86f56dd1436ba605a666279f747c4d79493c8d41a4a"
+  },
+  "normalized": {
+    "medqa_us_4opt.dev.answers.jsonl": {
+      "rows": 1272,
+      "sha256": "96a58c5f0a3d711627d1f0ff2eb590a771d37e96ab37fe9975286e66256a5940"
+    },
+    "medqa_us_4opt.dev.items.jsonl": {
+      "rows": 1272,
+      "sha256": "22c7c277b0ddb66b4aca3b3a7d6021fe4120fa2be55d6e79a907d11650bab2e8"
+    },
+    "medqa_us_4opt.test.answers.jsonl": {
+      "rows": 1273,
+      "sha256": "aa929048988518165311605516760a5fb45c85f070ed2de513e8e5049aaf5b5f"
+    },
+    "medqa_us_4opt.test.items.jsonl": {
+      "rows": 1273,
+      "sha256": "40fe9c86cf9c6ecb8ffba2b0e392d31232dd91c96521e55e8a491769c12d402e"
+    },
+    "medqa_us_4opt.train.answers.jsonl": {
+      "rows": 10178,
+      "sha256": "71a137cee73db9cad1c08d288d7d310d345fc5256aa278fba57ebcd09a982a60"
+    },
+    "medqa_us_4opt.train.items.jsonl": {
+      "rows": 10178,
+      "sha256": "e4f1b3f1228f024468b22291d1c18ce62634ba63691e7cb8744d3186026d7b93"
+    },
+    "medqa_us_5opt.dev.answers.jsonl": {
+      "rows": 1272,
+      "sha256": "e9ad5bc2a452c3c45d19975dff8d0f1a62257e1cf08e4b5054dea5a7eb3ee066"
+    },
+    "medqa_us_5opt.dev.items.jsonl": {
+      "rows": 1272,
+      "sha256": "0ffdf32ff74db1407bccc9011421f013c80a592e668657637a492fe964ead512"
+    },
+    "medqa_us_5opt.test.answers.jsonl": {
+      "rows": 1273,
+      "sha256": "77c1bf9cc2aa79dfb804865a6b295d29f0440aec58e07bd83b959c0bffe8c631"
+    },
+    "medqa_us_5opt.test.items.jsonl": {
+      "rows": 1273,
+      "sha256": "35dbb98105e4a8d715ec05823d4b66c96e2539acc441ae7433ff3924b41de7f8"
+    },
+    "medqa_us_5opt.train.answers.jsonl": {
+      "rows": 10178,
+      "sha256": "5fd891ce973cfe537cf277b47fcd0d065db58626ed687fa1864782fbaeedae8f"
+    },
+    "medqa_us_5opt.train.items.jsonl": {
+      "rows": 10178,
+      "sha256": "7584773564340d11538f15205d948f1e476302572bba4b40e8876633d8ab997e"
+    },
+    "pubmedqa_pqal.cv_pool.answers.jsonl": {
+      "rows": 500,
+      "sha256": "785ad3fa39d440d98fb81f51df0d5145d1e9814fa190dc22be9bdedd3e34689f"
+    },
+    "pubmedqa_pqal.cv_pool.items.jsonl": {
+      "rows": 500,
+      "sha256": "0c4c97d006f58fb4df9d838aa19ad95e352a35e4fa9e73b5a1f2f73a49e3a3ae"
+    },
+    "pubmedqa_pqal.test.answers.jsonl": {
+      "rows": 500,
+      "sha256": "526c686c1baea7ca2dfa738176ba6c4a410af7acb9cc48f12ebae0fcf446fa4c"
+    },
+    "pubmedqa_pqal.test.items.jsonl": {
+      "rows": 500,
+      "sha256": "00ea9662555264200b899f6caade79189d085939a4c8172e846fd963ed507e4e"
+    }
+  },
+  "normalized_location": "<benchmark_dir>/normalized/ (benchmark_dir is configuration; content NOT committed to git)",
+  "schema_version": "1.0",
+  "sources": {
+    "medqa_hf_bigbio": {
+      "files": [
+        {
+          "bytes": 686186,
+          "path": "med_qa_en_4options_bigbio_qa/test-00000-of-00001.parquet",
+          "sha256": "212706d4360a2bff900f5ed49e2c5b7eceb81ca25e78d79179c4dfa51a347e93"
+        },
+        {
+          "bytes": 5290206,
+          "path": "med_qa_en_4options_bigbio_qa/train-00000-of-00001.parquet",
+          "sha256": "4d0d2b9e1d581abb858c175465cd019bf2a8e53ab0591f77e9f85c94099dd47b"
+        },
+        {
+          "bytes": 666426,
+          "path": "med_qa_en_4options_bigbio_qa/validation-00000-of-00001.parquet",
+          "sha256": "a6e5bbdfc12493dca716a6f5d690bab99817acb495758c992390cbd7168d4399"
+        },
+        {
+          "bytes": 1005239,
+          "path": "med_qa_en_4options_source/test-00000-of-00001.parquet",
+          "sha256": "b50b49fad2642c10ed343c6174d5ab0cb8efad434e7b66465ac471094eb57deb"
+        },
+        {
+          "bytes": 7676012,
+          "path": "med_qa_en_4options_source/train-00000-of-00001.parquet",
+          "sha256": "b8355af7b58b9de2bf95751b1f7c3ae30be4b4df0c2f7ae0998c0866a7fd5e2b"
+        },
+        {
+          "bytes": 972283,
+          "path": "med_qa_en_4options_source/validation-00000-of-00001.parquet",
+          "sha256": "6962f5537d8a349244208f02583ee9bc5ef2807e4aee912c33dfbd240feb5620"
+        },
+        {
+          "bytes": 708784,
+          "path": "med_qa_en_bigbio_qa/test-00000-of-00001.parquet",
+          "sha256": "77fe32b8aa9bcc2bd278183fa1926032df9801f763f227344b71c6a62789c25d"
+        },
+        {
+          "bytes": 5475227,
+          "path": "med_qa_en_bigbio_qa/train-00000-of-00001.parquet",
+          "sha256": "9c9b7d7ef4e8fd9d865a17023177737fc20a090a78e3b1245f0cc89beb195709"
+        },
+        {
+          "bytes": 688799,
+          "path": "med_qa_en_bigbio_qa/validation-00000-of-00001.parquet",
+          "sha256": "76179945346cc6630bc9775c48ce61904a0932cb375841db2e222bba9082af6b"
+        },
+        {
+          "bytes": 688583,
+          "path": "med_qa_en_source/test-00000-of-00001.parquet",
+          "sha256": "3233cb669a7d56500c4ec8609a0b73c9cb6f123d46983e59bcece1f34d26728f"
+        },
+        {
+          "bytes": 5317345,
+          "path": "med_qa_en_source/train-00000-of-00001.parquet",
+          "sha256": "e4158a94eacd9e96a3b50e5b9e0ee6fc2d9b53f6161edf75124a154fe3c31a9e"
+        },
+        {
+          "bytes": 668634,
+          "path": "med_qa_en_source/validation-00000-of-00001.parquet",
+          "sha256": "9395696bce7d63b161d13be381297c591b72e656306a874cbd42751d98872443"
+        }
+      ],
+      "license": "unknown (dataset card: license: unknown, bigbio_license_shortname: UNKNOWN)",
+      "revision": "484a6c066fe8e75c83edea0c88b5169316714fcd",
+      "url": "https://huggingface.co/datasets/bigbio/med_qa"
+    },
+    "medqa_hf_gbaker": {
+      "files": [
+        {
+          "bytes": 16211077,
+          "path": "phrases_no_exclude_train.jsonl",
+          "sha256": "3a65baf760f17c395058d6699315a7ce8aa767c50cb193fea87ceb94dd790324"
+        },
+        {
+          "bytes": 2075679,
+          "path": "phrases_no_exclude_test.jsonl",
+          "sha256": "c3b905ccfa66152dc25afbcb2c10e86c0bdb208824f0658fcdb2c040f60a2beb"
+        },
+        {
+          "bytes": 654,
+          "path": "README.md",
+          "sha256": "c4f44b8111beb0cb7e7894ccbb456be1eceb9acaa3fadff73cd46d2d4309dde7"
+        }
+      ],
+      "license": "cc-by-4.0 (dataset card metadata)",
+      "note": "No dev split in this repo.",
+      "revision": "0fb93dd23a7339b6dcd27e241cb9b5eca62d4d18",
+      "url": "https://huggingface.co/datasets/GBaker/MedQA-USMLE-4-options"
+    },
+    "medqa_original": {
+      "archive": {
+        "bytes": 131741885,
+        "file": "medqa_data.zip",
+        "sha256": "1c2ca8130b3d86d9a99a432ab9bef14f3bb9807bef20facd9ac86ba36960f629"
+      },
+      "files": [
+        {
+          "bytes": 16211077,
+          "path": "data_clean/questions/US/4_options/phrases_no_exclude_train.jsonl",
+          "sha256": "3a65baf760f17c395058d6699315a7ce8aa767c50cb193fea87ceb94dd790324"
+        },
+        {
+          "bytes": 2024697,
+          "path": "data_clean/questions/US/4_options/phrases_no_exclude_dev.jsonl",
+          "sha256": "774bbd90103af43badbe8d5294e336443573fc37b918763920b8fc3b3df581d9"
+        },
+        {
+          "bytes": 2075679,
+          "path": "data_clean/questions/US/4_options/phrases_no_exclude_test.jsonl",
+          "sha256": "c3b905ccfa66152dc25afbcb2c10e86c0bdb208824f0658fcdb2c040f60a2beb"
+        },
+        {
+          "bytes": 10383621,
+          "path": "data_clean/questions/US/train.jsonl",
+          "sha256": "f51bf201539f9b451a589c4c3b9de1faaf0f89c6f6f32ea4b2b9377e04e9e356"
+        },
+        {
+          "bytes": 1298185,
+          "path": "data_clean/questions/US/dev.jsonl",
+          "sha256": "6bdc019180ebf82908c5690b6266898341fee5fd3b807ed0201c39c93f3424c6"
+        },
+        {
+          "bytes": 1325785,
+          "path": "data_clean/questions/US/test.jsonl",
+          "sha256": "cfa75cbcc53c29b023752b0a395ff49d8202121041392735ae44771a5ec734a3"
+        },
+        {
+          "bytes": 14152256,
+          "path": "data_clean/questions/US/US_qbank.jsonl",
+          "sha256": "03d8102f23596c49659ebb92142334b2e473be216f63b183e15f04a3acc3a816"
+        }
+      ],
+      "github_repo": {
+        "commit": "27b02f66aac217933c9648a06f82e9f720377925",
+        "commit_date": "2022-12-01T10:23:49-08:00",
+        "remote": "https://github.com/jind11/MedQA.git"
+      },
+      "license": "MIT (LICENSE file in jind11/MedQA repo, 'Copyright (c) 2022 Di Jin'); underlying questions derived from USMLE-style question banks - see DATASETS.md caveat",
+      "url": "https://drive.google.com/file/d/1ImYUSLk9JbgHXOemfvyiDiirluZHPeQw/view (linked from https://github.com/jind11/MedQA README)"
+    },
+    "pubmedqa_hf": {
+      "files": [
+        {
+          "bytes": 233411194,
+          "path": "pqa_artificial/train-00000-of-00001.parquet",
+          "sha256": "cdee2d3c01369f47d2ea7b89cd32ee64b142cc0debcb863bf39b3a81a3cece05"
+        },
+        {
+          "bytes": 1075513,
+          "path": "pqa_labeled/train-00000-of-00001.parquet",
+          "sha256": "3d56bd1abc11884579ecc3aab9dd3cdfce8b7cf54715daeca93b8022b7be231c"
+        },
+        {
+          "bytes": 66010017,
+          "path": "pqa_unlabeled/train-00000-of-00001.parquet",
+          "sha256": "2f390ea5e6e3dc53b2736a52be2f594e05f5d8a599c3de754ad72f1068251e6e"
+        },
+        {
+          "bytes": 5192,
+          "path": "README.md",
+          "sha256": "977cd95a8e99322f9f7c080c6bf8906a100c843bc00c691c065b0830fd95f876"
+        }
+      ],
+      "license": "mit (dataset card metadata)",
+      "revision": "9001f2853fb87cab8d220904e0de81ac6973b318",
+      "url": "https://huggingface.co/datasets/qiaojin/PubMedQA"
+    },
+    "pubmedqa_original": {
+      "files": [
+        {
+          "bytes": 2584787,
+          "path": "data/ori_pqal.json",
+          "sha256": "8b3276be8942ebbd77f3ddcda12c1749bf0e490045a736fd8438ee40cf37a41d"
+        },
+        {
+          "bytes": 11414,
+          "path": "data/test_ground_truth.json",
+          "sha256": "939fe566f09017d13b1ca64d2ddfee0bc2374b366048152997669cccedc44d51"
+        },
+        {
+          "bytes": 3221,
+          "path": "preprocess/split_dataset.py",
+          "sha256": "06ea7c187f3f4087bd2d2be9788006eae3a75473c8dcbb55e4cfc495ebd1127b"
+        },
+        {
+          "bytes": 609,
+          "path": "evaluation.py",
+          "sha256": "2838af5bb0ac18e301a9af57323c2d89784f153ddaf4f889329bfa04842099f8"
+        },
+        {
+          "bytes": 1065,
+          "path": "LICENSE",
+          "sha256": "8e75abc6136be91e5ae66dbb6dda07c8bc9dcc215ed3bc1ba3ae7fab7904777e"
+        }
+      ],
+      "github_repo": {
+        "commit": "1cbae8e92f72f20c8d3747cbb3bf5bc53554d997",
+        "commit_date": "2023-04-18T09:19:13-04:00",
+        "remote": "https://github.com/pubmedqa/pubmedqa.git"
+      },
+      "license": "MIT (LICENSE file, 'Copyright (c) 2019 pubmedqa')",
+      "url": "https://github.com/pubmedqa/pubmedqa"
+    }
+  }
+}

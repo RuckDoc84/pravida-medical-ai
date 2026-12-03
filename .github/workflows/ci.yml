@@ -23,7 +23,7 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - run: python -m pip install -r requirements-ci.txt
       - run: ruff check .
-      - run: ruff format --check benchmark_gateway_v02.py gateway_security.py gateway_tokenizer.py manage_gateway_credentials.py tests
+      - run: ruff format --check benchmark_gateway_v02.py gateway_security.py gateway_tokenizer.py manage_gateway_credentials.py tests pravida_eval benchmarks/datasets
       - run: bandit benchmark_gateway_v02.py gateway_security.py gateway_tokenizer.py manage_gateway_credentials.py
       - run: detect-secrets scan --exclude-files '(^requirements-lock\.txt$|^third_party/|^\.github/reviewed-hash-findings\.json$)' > /tmp/secret-findings.json
       - run: python release_checks.py secrets --findings /tmp/secret-findings.json

@@ -1,0 +1,42 @@
+{
+  "registry_schema": "1.0",
+  "entries": [
+    {
+      "model_id": "lingsante-3.1-flash-mlx-mxfp4-bf16",
+      "entry_version": 1,
+      "upstream_id": "inclusionAI/LingSante-3.1-flash-MXFP4",
+      "revision": "56229393c30374608ce101f14fa2483b51c2229c",
+      "parameter_count": "about 563.95B logical (upstream estimate; docs/model-card.DRAFT.md)",
+      "active_parameter_count": "about 25B (upstream estimate; docs/model-card.DRAFT.md)",
+      "quantization": "Pravida MLX conversion: native MXFP4 routed experts, applicable FP8 tensors to BF16; not uniform 4-bit",
+      "artifact_hashes": {
+        "source/config.json": "a59e8d88cbf8352cccdbc974c99e58e9b60a5a52083ece645e4e60ef8058b76b",
+        "source/model.safetensors.index.json": "275de9d5cafa9580a49d7b89f7fd9ecf1b33706a4ffff83ef9ff40f330c2c7d2",
+        "converted/chat_template.jinja": "e09aa078bed51073b54103ff6476f47f3b68783e593aaf6e36a61bf0d1f5b90a",
+        "converted/config.json": "e3aed59440c7245ed8a8eb320fc95d6859d892f26925b25d1fecc7370e4ee835",
+        "converted/special_tokens_map.json": "69b63b9f81044ead642d16a5fdc01bcc737dc1183746485c8397ab14d3126614",
+        "converted/tokenizer.json": "40fb9d7d7795b8bd305aeff39ce9963f3f450915b9553f2938e009be9a1fed60",
+        "converted/tokenizer_config.json": "616f1e4ef8474790ea3ac6781a9de2df33f89e0c94a62cefaff7db1808326db1"
+      },
+      "artifact_hash_sources": "source/*: docs/reproducibility.md (Conversion only); converted/*: gateway_tokenizer.py FILES",
+      "license": "MIT declared by pinned upstream card; rights review pending; weights not redistributed (docs/license-and-upload.md)",
+      "hardware_platform": "Apple M5 Ultra Mac Studio, 512GB unified memory, 24TB external model storage",
+      "inference_backend": "pravida_medical_server v0.3 (MLX 0.32.4, MLX-LM 0.32.3.dev21+g1bf8da05a, Python 3.12.16) behind benchmark_gateway_v02.py",
+      "peak_memory_gb": null,
+      "throughput_tok_s": null,
+      "evaluations": [],
+      "external_results": [
+        {
+          "benchmark": "MedMCQA 17A",
+          "aggregate": "results/medmcqa-17a-aggregate.json",
+          "note": "different protocol (randomized answer order, own parser/caps); not comparable to 18A/18B fingerprints"
+        }
+      ],
+      "clinical_safety_findings": [],
+      "known_limitations": [
+        "peak memory and throughput not yet measured by this framework",
+        "gateway exposes no reasoning text or reasoning-token counts"
+      ]
+    }
+  ]
+}
